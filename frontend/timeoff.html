@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time-off requests — Shift Scheduler</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand">Shift Scheduler</a>
+    <a href="index.html">Dashboard</a>
+    <a href="schedule.html">Weekly schedule</a>
+    <a href="employees.html">Employees</a>
+    <a href="timeoff.html" class="active">Time-off requests</a>
+    <a href="templates.html">Shift templates</a>
+  </nav>
+  <main class="container">
+    <header class="page-header">
+      <h1>Time-off requests</h1>
+    </header>
+
+    <section class="card">
+      <h2>Log time-off request</h2>
+      <form id="add-timeoff-form" class="form-row">
+        <label>Employee
+          <select id="select-employee" name="employeeId" required>
+            <option value="">Select employee…</option>
+          </select>
+        </label>
+        <label>Date <input type="date" name="requestDate" required /></label>
+        <label>Reason <input type="text" name="reason" placeholder="e.g., Doctor appointment" /></label>
+        <button type="submit" class="btn primary" style="margin-top:auto;">Log request</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Active time-off requests</h2>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Date</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="timeoff-table-body">
+            <tr>
+              <td colspan="5" class="muted" style="text-align:center;">Loading requests…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/timeoff.js"></script>
+</body>
+</html>

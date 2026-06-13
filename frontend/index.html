@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Scheduler</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand">Shift Scheduler</a>
+    <a href="index.html" class="active">Dashboard</a>
+    <a href="schedule.html">Weekly schedule</a>
+    <a href="employees.html">Employees</a>
+    <a href="timeoff.html">Time-off requests</a>
+    <a href="templates.html">Shift templates</a>
+  </nav>
+  <main class="container">
+    <header class="page-header">
+      <h1>Dashboard</h1>
+      <a href="schedule.html" class="btn primary">Open this week</a>
+    </header>
+    <div id="stats" class="stats-grid"></div>
+    <section class="card">
+      <h2>Quick start</h2>
+      <ol class="muted">
+        <li>Add <a href="employees.html">employees</a> and <a href="templates.html">shift templates</a>.</li>
+        <li>Open the <a href="schedule.html">weekly schedule</a>, generate shifts, assign staff.</li>
+        <li>Resolve conflicts, then publish the week.</li>
+      </ol>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module">
+    import { api, showError } from './js/api.js';
+
+    async function load() {
+      try {
+        const s = await api.dashboard();
+        document.getElementById('stats').innerHTML = `
+          <div class="stat"><span class="label">Active staff</span><span class="value">${s.activeEmployees}</span></div>
+          <div class="stat"><span class="label">Shift templates</span><span class="value">${s.shiftTemplates}</span></div>
+          <div class="stat"><span class="label">Draft weeks</span><span class="value">${s.draftPeriods}</span></div>
+          <div class="stat"><span class="label">Published weeks</span><span class="value">${s.publishedPeriods}</span></div>
+          <div class="stat warn"><span class="label">Open slots (this week)</span><span class="value">${s.openShiftSlots}</span></div>
+          <div class="stat ${s.conflictCount > 0 ? 'danger' : ''}"><span class="label">Conflicts (this week)</span><span class="value">${s.conflictCount}</span></div>
+        `;
+      } catch (e) {
+        showError(e.message);
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

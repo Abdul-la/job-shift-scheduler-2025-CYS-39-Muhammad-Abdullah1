@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift templates — Shift Scheduler</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand">Shift Scheduler</a>
+    <a href="index.html">Dashboard</a>
+    <a href="schedule.html">Weekly schedule</a>
+    <a href="employees.html">Employees</a>
+    <a href="timeoff.html">Time-off requests</a>
+    <a href="templates.html" class="active">Shift templates</a>
+  </nav>
+  <main class="container">
+    <header class="page-header">
+      <h1>Shift templates</h1>
+    </header>
+    <section class="card">
+      <h2>Add template</h2>
+      <form id="template-form" class="form-grid">
+        <label>Name <input name="name" required placeholder="Morning" /></label>
+        <label>Start <input name="startTime" type="time" value="06:00" required /></label>
+        <label>End <input name="endTime" type="time" value="14:00" required /></label>
+        <label>Role <input name="roleRequired" placeholder="Staff" /></label>
+        <label>Color <input name="color" type="color" value="#3b82f6" /></label>
+        <button type="submit" class="btn primary">Save</button>
+      </form>
+    </section>
+    <section class="card">
+      <table class="table" id="templates-table">
+        <thead><tr><th>Name</th><th>Hours</th><th>Role</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/templates.js"></script>
+</body>
+</html>

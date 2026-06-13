@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly schedule — Shift Scheduler</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="brand">Shift Scheduler</a>
+    <a href="index.html">Dashboard</a>
+    <a href="schedule.html" class="active">Weekly schedule</a>
+    <a href="employees.html">Employees</a>
+    <a href="timeoff.html">Time-off requests</a>
+    <a href="templates.html">Shift templates</a>
+  </nav>
+  <main class="container wide">
+    <header class="page-header" style="margin-bottom: 1rem;">
+      <div>
+        <h1 style="font-size: 1.4rem;">Weekly schedule</h1>
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.15rem;">
+          <p id="period-meta" class="muted" style="font-size:0.75rem;"></p>
+          <span id="budget-badge" class="badge ok" style="font-size:0.75rem; padding:0.1rem 0.35rem;">Cost: $0.00</span>
+        </div>
+      </div>
+      <div class="toolbar" style="gap:0.3rem;">
+        <button type="button" id="btn-prev" class="btn small">← Prev</button>
+        <input type="date" id="week-start" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; height: 28px;" />
+        <button type="button" id="btn-next" class="btn small">Next →</button>
+        <button type="button" id="btn-generate" class="btn small">Fill from templates</button>
+        <button type="button" id="btn-auto-assign" class="btn small primary">⚡ Auto-Schedule</button>
+        <button type="button" id="btn-publish" class="btn small primary">Publish week</button>
+        <button type="button" id="btn-unpublish" class="btn small danger hidden">Reopen week</button>
+      </div>
+    </header>
+    
+    <section id="conflicts" class="card conflicts hidden" style="padding:0.75rem; margin-bottom:0.75rem;"></section>
+    
+    <div class="scheduler-layout">
+      <div class="timeline-container">
+        <div id="schedule-grid" class="schedule-grid"></div>
+      </div>
+      <aside class="card sidebar-panel" style="padding: 0.75rem;">
+        <h2 style="font-size:0.9rem; margin-bottom:0.5rem;">Active roster</h2>
+        <div id="draggable-roster" class="draggable-roster"></div>
+      </aside>
+    </div>
+
+    <section class="card" style="padding:0.75rem; margin-bottom:0.75rem;">
+      <h2 style="font-size:0.9rem; margin-bottom:0.5rem;">Pending shift trades</h2>
+      <div id="trade-roster" class="trade-roster">
+        <p class="muted">No shift trades currently pending.</p>
+      </div>
+    </section>
+
+    <section class="card" style="padding: 0.75rem; margin-bottom:0.75rem;">
+      <h2 style="font-size:0.9rem; margin-bottom:0.5rem;">Create custom shift</h2>
+      <form id="add-shift-form" class="form-row" style="gap:0.5rem;">
+        <label style="font-size:0.75rem;">Date <input type="date" name="shiftDate" required style="padding:0.25rem; font-size:0.75rem;" /></label>
+        <label style="font-size:0.75rem;">Start <input type="time" name="startTime" value="09:00" required style="padding:0.25rem; font-size:0.75rem;" /></label>
+        <label style="font-size:0.75rem;">End <input type="time" name="endTime" value="17:00" required style="padding:0.25rem; font-size:0.75rem;" /></label>
+        <label style="font-size:0.75rem;">Headcount <input type="number" name="headcount" value="1" min="1" required style="padding:0.25rem; font-size:0.75rem; width:60px;" /></label>
+        <label style="font-size:0.75rem;">Role required
+          <select name="roleRequired" style="padding:0.25rem; font-size:0.75rem;">
+            <option value="Staff">Staff</option>
+            <option value="Cashier">Cashier</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Manager">Manager</option>
+          </select>
+        </label>
+        <button type="submit" class="btn small primary" style="height:28px;">Add shift</button>
+      </form>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/schedule.js"></script>
+</body>
+</html>
